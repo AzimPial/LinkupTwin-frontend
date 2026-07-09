@@ -34,7 +34,7 @@ export default function ChatSidebar({
   }
 
   return (
-    <div className="flex w-72 flex-shrink-0 flex-col border-r border-border bg-sidebar">
+    <div className="flex w-72 flex-shrink:0 flex-col border-r border-border bg-sidebar">
       <div className="flex items-center justify-between border-b border-border px-4 py-3">
         <h3 className="flex items-center gap-2 text-sm font-semibold text-text">
           <MessageCircle className="h-4 w-4 text-primary" />

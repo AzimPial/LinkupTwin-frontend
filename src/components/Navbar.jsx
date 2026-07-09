@@ -10,6 +10,7 @@ import {
   User,
 } from 'lucide-react'
 
+
 const navItems = [
   { to: '/', icon: Home, label: 'Home' },
   { to: '/chat', icon: MessageCircle, label: 'Chat' },
@@ -31,7 +32,7 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="fixed left-0 top-0 z-50 flex h-16 w-full items-center border-b border-border bg-white px-6">
+    <nav className="fixed left-0 top-0 z-50 flex h-16 w-full items-center border-b  border-border bg-white px-6">
       <Link to="/" className="mr-8 flex items-center gap-2 text-xl font-bold text-primary">
         <Brain className="h-6 w-6" />
         LinkupTwin
