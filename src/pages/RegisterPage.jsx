@@ -13,8 +13,7 @@ export default function RegisterPage() {
     password: '',
     re_password: '',
   })
-  const [error, setError] = useState('')
-  const { register, loading } = useRegister()
+  const { register, loading, error, setError } = useRegister()
   const passwordToggle = usePasswordToggle()
   const rePasswordToggle = usePasswordToggle()
   const navigate = useNavigate()

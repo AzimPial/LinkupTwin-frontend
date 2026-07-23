@@ -1,16 +1,16 @@
 import api from './axios'
 
-export const login = (username, password) =>
-  api.post('/auth/jwt/create/', { username, password })
+export const login = (usernameOrEmail, password) =>
+  api.post('/auth/jwt/create/', { email: usernameOrEmail, username: usernameOrEmail, password })
 
 export const register = (data) =>
-  api.post('/auth/registration/', data)
+  api.post('/auth/users/', data)
 
 export const getMe = () =>
-  api.get('/users/me/')
+  api.get('/auth/users/me/')
 
 export const updateMe = (data) =>
-  api.patch('/users/me/', data)
+  api.patch('/auth/users/me/', data)
 
 export const logout = () =>
   api.post('/users/logout/')

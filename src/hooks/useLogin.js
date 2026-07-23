@@ -18,7 +18,10 @@ export function useLogin() {
       setUser(userRes.data)
       return { success: true }
     } catch (err) {
-      const message = err.response?.data?.detail || 'Invalid credentials'
+      let message = err.response?.data?.detail || 'Invalid credentials'
+      if (err.code === 'ERR_NETWORK' || !err.response) {
+        message = 'Unable to connect to backend server (http://127.0.0.1:8000). Please ensure backend is running.'
+      }
       setError(message)
       return { success: false, error: message }
     } finally {
