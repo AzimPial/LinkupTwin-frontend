@@ -1,9 +1,18 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { writeFileSync } from 'fs'
+
+// Plugin to write _redirects into dist/ for Render SPA routing
+const renderRedirects = () => ({
+  name: 'render-redirects',
+  closeBundle() {
+    writeFileSync('dist/_redirects', '/*    /index.html   200\n')
+  },
+})
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react(), tailwindcss(), renderRedirects()],
   server: {
     proxy: {
       '/api': {
@@ -17,3 +26,4 @@ export default defineConfig({
     },
   },
 })
+
